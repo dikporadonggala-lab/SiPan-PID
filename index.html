@@ -114,7 +114,6 @@
                   <option value="Baik & Lengkap">Baik & Lengkap</option>
                   <option value="Ada Kerusakan Fisik">Ada Kerusakan Fisik</option>
                   <option value="Komponen Tidak Lengkap">Komponen Tidak Lengkap</option>
-                  <option value="Sudah Digunakan">Sudah Digunakan</option>
                 </select>
               </div>
               <div>
@@ -125,6 +124,7 @@
                   <option value="Bermasalah / Rusak Ringan">Bermasalah / Rusak Ringan</option>
                   <option value="Rusak Berat / Tidak Bisa Menyala">Rusak Berat / Tidak Bisa Menyala</option>
                   <option value="Belum digunakan / Disimpan">Belum digunakan / Disimpan</option>
+                  <option value="Sudah Digunakan">Sudah Digunakan</option>
                 </select>
               </div>
             </div>
@@ -149,7 +149,6 @@
                   <option value="Baik & Lengkap">Baik & Lengkap</option>
                   <option value="Ada Kerusakan Fisik">Ada Kerusakan Fisik</option>
                   <option value="Komponen Tidak Lengkap">Komponen Tidak Lengkap</option>
-                  <option value="Sudah terpasang / terinstal Ruang Murid Offline & Aktif">Sudah terpasang / terinstal Ruang Murid Offline & Aktif</option>
                 </select>
               </div>
               <div>
@@ -160,6 +159,7 @@
                   <option value="Bermasalah / Rusak Ringan">Bermasalah / Rusak Ringan</option>
                   <option value="Rusak Berat / Tidak Bisa Menyala">Rusak Berat / Tidak Bisa Menyala</option>
                   <option value="Belum digunakan / Disimpan">Belum digunakan / Disimpan</option>
+                  <option value="Sudah terpasang / terinstal Ruang Murid Offline & Aktif">Sudah terpasang / terinstal Ruang Murid Offline & Aktif</option>
                 </select>
               </div>
             </div>
@@ -323,7 +323,7 @@
     // =========================================================================
     // PASTIKAN ANDA MENGGANTI URL DI BAWAH INI DENGAN URL WEB APP ANDA
     // =========================================================================
-    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwaRfcqAIgveThXEUuby8QnVfkLGeOfhg84u9i_M52PkZ4IBVe5Q0WiCYOXPELK5vQq/exec';
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz9bKrJ7KGTHarOdheG67iHAgFWhN0IEn-WUMzMKPOxaiDamQXi0FzcHU0cSpLZnJsg/exec';
 
     // State Aplikasi
     let dataSekolah = null;
@@ -681,11 +681,13 @@
 
         dashData.tabelLaporan.forEach(row => {
           let kondisiPid = row[6];
+          let kondisiSekarangPid = row[7]; // Ambil Kondisi Sekarang untuk Grafik Donut
+          
           if (row[5] === 'Belum Diterima' || kondisiPid === 'Belum Diterima') countBelum++;
+          else if (kondisiSekarangPid === 'Sudah Digunakan') countTerpasang++; // Prioritaskan status sudah digunakan
           else if (kondisiPid === 'Baik/Lengkap' || kondisiPid === 'Baik dan Lengkap' || kondisiPid === 'Baik & Lengkap') countBaik++;
           else if (kondisiPid === 'Ada Kerusakan Fisik') countRusak++;
           else if (kondisiPid === 'Komponen Tidak Lengkap') countTidakLengkap++;
-          else if (kondisiPid === 'Sudah Digunakan') countTerpasang++;
         });
 
         // 1. RENDER TABEL
